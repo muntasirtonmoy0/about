@@ -1,341 +1,393 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Inject Fonts & External Stylesheet into <head>
-  document.title = 'Santhosh M — Digital Marketing & Brand Portfolio';
-
-  const headLinks = [
-    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap' },
-    { rel: 'stylesheet', href: 'style.css' }
-  ];
-
-  headLinks.forEach(attrs => {
-    const link = document.createElement('link');
-    Object.entries(attrs).forEach(([key, val]) => {
-      if (key === 'crossorigin') link.crossOrigin = val;
-      else link[key] = val;
-    });
-    document.head.appendChild(link);
-  });
-
-  // 2. Render Application Markup
   document.body.innerHTML = `
+    <!-- Preloader (0:00 - 0:01) -->
     <div id="preloader">
-      <div class="loader-counter" id="loader-num">0%</div>
-      <div class="loader-tagline">EVERY CLICK DRIVES REAL...</div>
+      <div class="loader-pct"><span id="pct-val">0</span><sup>%</sup></div>
+      <div class="loader-center-text">EVERY CLICK DRIVES REAL <span>GROWTH</span></div>
     </div>
 
-    <canvas id="particle-canvas"></canvas>
+    <!-- Ambient Red Ember Particles -->
+    <canvas id="ember-canvas"></canvas>
 
-    <header>
-      <a href="#" class="brand-logo">SANTHOSH<span>.</span>M</a>
-      <nav>
+    <!-- Header -->
+    <header class="navbar">
+      <a href="#" class="nav-logo">SANTHOSH M</a>
+      <nav class="nav-links">
         <a href="#campaigns">Campaigns</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
         <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </nav>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
     </header>
 
     <main>
-      <section class="hero">
-        <div>
-          <span class="hero-badge">Performance & Brand Growth</span>
-          <h1>SANTHOSH M<span style="color: var(--accent-red);">.</span></h1>
-          <p>
-            Digital Marketing Strategist crafting high-converting ad campaigns, bold brand identities, and data-backed growth funnels that make audiences stop scrolling.
+      <!-- Hero Banner with Glowing Red/Black X (0:01 - 0:04) -->
+      <section class="hero-banner">
+        <div class="hero-x-shape"></div>
+
+        <div class="hero-left">
+          <div class="hero-kicker">Performance Marketer</div>
+          <h1 class="hero-title">SANTHOSH M</h1>
+          <p class="hero-desc">
+            Turning ad spend into predictable revenue through scroll-stopping creative direction and high-ROAS paid acquisition funnels.
           </p>
-          <a href="#contact" class="btn-primary">Start a Campaign</a>
+          <a href="#campaigns" class="hero-btn">View Campaigns</a>
         </div>
 
-        <div class="hero-visual">
-          <div class="red-x-bg"></div>
-          <img 
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80" 
-            alt="Santhosh M Portrait" 
-            class="hero-portrait"
-          />
+        <!-- Replace with your transparent PNG cutout portrait -->
+        <img
+          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=650&q=85"
+          alt="Santhosh M"
+          class="hero-subject"
+        />
+
+        <div class="hero-corner-tag">
+          <div>Digital Growth</div>
+          <div style="color:#fff;font-weight:700;">Strategist</div>
         </div>
       </section>
 
-      <div class="metrics-strip">
-        <div class="metric-item">
+      <!-- 3-Column Metrics (0:05) -->
+      <div class="metrics-row">
+        <div class="stat-block">
           <h3>3<span>+</span></h3>
           <p>Years Experience</p>
         </div>
-        <div class="metric-item">
+        <div class="stat-block">
           <h3>6</h3>
-          <p>Core Specializations</p>
+          <p>Core Services</p>
         </div>
-        <div class="metric-item">
+        <div class="stat-block">
           <h3>14<span>+</span></h3>
           <p>Brands Scaled</p>
         </div>
       </div>
 
-      <section id="campaigns">
-        <h2 class="section-title">CAMPAIGNS<span>.</span></h2>
-        <p class="section-sub">Selected high-ROAS performance campaigns, creative ad funnels, and brand launches.</p>
+      <!-- Campaigns 4x2 Grid (0:07 - 0:09) -->
+      <section id="campaigns" class="sec-wrap">
+        <h2 class="sec-heading">CAMPAIGNS<span>.</span></h2>
 
         <div class="campaigns-grid">
-          <div class="campaign-card">
-            <div class="campaign-thumb">4.8x ROAS E-COM SCALE</div>
-            <div class="campaign-info">
-              <span class="campaign-tag">Meta & Google Ads</span>
-              <h4>D2C Apparel Launch</h4>
-              <p>Full-funnel paid acquisition strategy generating 4.8x return on ad spend in 60 days.</p>
-            </div>
+          <div class="camp-card style-red">
+            <div class="camp-top"><span>Meta Ads</span><span class="camp-badge">D2C</span></div>
+            <div class="camp-metric">4.8X <span>ROAS</span></div>
+            <div class="camp-footer">Apparel Scale Campaign</div>
           </div>
 
-          <div class="campaign-card">
-            <div class="campaign-thumb">-42% CPA REDUCTION</div>
-            <div class="campaign-info">
-              <span class="campaign-tag">Lead Generation</span>
-              <h4>SaaS Growth Engine</h4>
-              <p>Restructured landing page copy and retargeting creatives to cut acquisition costs nearly in half.</p>
-            </div>
+          <div class="camp-card style-dark">
+            <div class="camp-top"><span>Lead Gen</span><span class="camp-badge">B2B</span></div>
+            <div class="camp-metric">-42% <span>CPA</span></div>
+            <div class="camp-footer">SaaS Acquisition Funnel</div>
           </div>
 
-          <div class="campaign-card">
-            <div class="campaign-thumb">1.2M+ ORGANIC VIEWS</div>
-            <div class="campaign-info">
-              <span class="campaign-tag">Content Strategy</span>
-              <h4>Viral Short-Form Series</h4>
-              <p>Hook-driven reel framework engineered for retention, shares, and inbound profile conversions.</p>
-            </div>
+          <div class="camp-card style-split">
+            <div class="camp-top"><span>Creative</span><span class="camp-badge">REELS</span></div>
+            <div class="camp-metric">1.4M <span>VIEWS</span></div>
+            <div class="camp-footer">Viral Hook Framework</div>
           </div>
 
-          <div class="campaign-card">
-            <div class="campaign-thumb">+185% CONVERSION LIFT</div>
-            <div class="campaign-info">
-              <span class="campaign-tag">CRO & Copywriting</span>
-              <h4>High-Ticket Funnel</h4>
-              <p>Rebuilt landing page architecture, offer positioning, and email follow-up automation.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about">
-        <div class="about-grid">
-          <div class="about-text">
-            <h2>ABOUT <span>SANTHOSH.</span></h2>
-            <p>
-              Most brands burn budget on pretty visuals that fail to convert. I bridge the gap between scroll-stopping creative direction and ruthless performance analytics.
-            </p>
-            <p>
-              From paid social scaling and conversion rate optimization to complete brand positioning, every campaign is engineered around measurable revenue impact.
-            </p>
-            <a href="#campaigns" class="btn-outline" style="margin-top:10px;">Explore Work</a>
+          <div class="camp-card style-dark">
+            <div class="camp-top"><span>Google Ads</span><span class="camp-badge">SEARCH</span></div>
+            <div class="camp-metric">310% <span>ROI</span></div>
+            <div class="camp-footer">High-Intent Capture</div>
           </div>
 
-          <div class="hanging-wrapper">
-            <div class="hanging-string"></div>
-            <div class="hanging-card">
-              <img 
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" 
-                alt="Santhosh M Card"
-              />
-              <div class="hanging-caption">SANTHOSH M // STRATEGIST</div>
-            </div>
+          <div class="camp-card style-dark">
+            <div class="camp-top"><span>CRO</span><span class="camp-badge">FUNNEL</span></div>
+            <div class="camp-metric">+185% <span>CVR</span></div>
+            <div class="camp-footer">Landing Page Redesign</div>
+          </div>
+
+          <div class="camp-card style-red">
+            <div class="camp-top"><span>Retention</span><span class="camp-badge">EMAIL</span></div>
+            <div class="camp-metric">38% <span>LTV LIFT</span></div>
+            <div class="camp-footer">Automated Flow System</div>
+          </div>
+
+          <div class="camp-card style-dark">
+            <div class="camp-top"><span>E-Commerce</span><span class="camp-badge">SCALE</span></div>
+            <div class="camp-metric">$120K<span>/MO</span></div>
+            <div class="camp-footer">Q4 Paid Social Sprint</div>
+          </div>
+
+          <div class="camp-card style-split">
+            <div class="camp-top"><span>Brand</span><span class="camp-badge">LAUNCH</span></div>
+            <div class="camp-metric">6.2X <span>MER</span></div>
+            <div class="camp-footer">Omnichannel Go-To-Market</div>
           </div>
         </div>
       </section>
 
-      <section id="services">
-        <h2 class="section-title">SERVICES<span>.</span></h2>
-        <p class="section-sub">End-to-end growth systems tailored to scale attention and revenue.</p>
-
-        <div class="services-list">
-          <div class="service-row">
-            <div>
-              <h3>Performance Marketing (Meta & Google Ads)</h3>
-              <p>Data-driven media buying, A/B creative testing, and audience scaling for maximum ROAS.</p>
-            </div>
-            <a href="#contact" class="btn-outline">Inquire</a>
+      <!-- About Section with Triangular Hanger (0:10 - 0:12) -->
+      <section id="about" class="about-section">
+        <div class="about-left">
+          <h2>ABOUT <span>SANTHOSH.</span></h2>
+          <div class="about-lines">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
           </div>
+          <p>
+            I help ambitious brands cut through noisy feeds with data-backed paid media, direct-response copywriting, and conversion-focused creative direction. Every campaign is built from the ground up to maximize return on ad spend and turn cold traffic into loyal customers.
+          </p>
+        </div>
 
-          <div class="service-row">
-            <div>
-              <h3>Conversion-Focused Brand Strategy</h3>
-              <p>Positioning, messaging frameworks, and visual identity systems built to command authority.</p>
-            </div>
-            <a href="#contact" class="btn-outline">Inquire</a>
-          </div>
-
-          <div class="service-row">
-            <div>
-              <h3>Landing Page & Funnel Optimization</h3>
-              <p>High-velocity landing pages and persuasive copywriting engineered to turn clicks into customers.</p>
-            </div>
-            <a href="#contact" class="btn-outline">Inquire</a>
-          </div>
-
-          <div class="service-row">
-            <div>
-              <h3>Short-Form Content Direction</h3>
-              <p>Scroll-stopping scripts, hooks, and visual pacing designed for modern social algorithms.</p>
-            </div>
-            <a href="#contact" class="btn-outline">Inquire</a>
+        <div class="hanger-stage">
+          <div class="hanger-pin"></div>
+          <div class="hanger-wires"></div>
+          <div class="hanger-card">
+            <img
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=85"
+              alt="Santhosh M Card"
+            />
+            <h4>SANTHOSH M</h4>
+            <p>Growth & Ads Strategist</p>
           </div>
         </div>
       </section>
 
-      <section id="skills">
-        <h2 class="section-title">MARKETING <span>SKILLS.</span></h2>
-        <p class="section-sub">Core competencies powering every campaign.</p>
+      <!-- Services 01-06 List (0:13 - 0:15) -->
+      <section id="services" class="sec-wrap">
+        <h2 class="sec-heading">SERVICES<span>.</span></h2>
+
+        <div class="services-container">
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">01</span>
+              <div class="srv-info">
+                <h3>Performance Marketing & Paid Social</h3>
+                <p>Full-funnel Meta and Google ad campaigns engineered for profitable customer acquisition.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">02</span>
+              <div class="srv-info">
+                <h3>Ad Creative & Hook Strategy</h3>
+                <p>Scroll-stopping static and short-form video concepts tested to beat ad fatigue.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">03</span>
+              <div class="srv-info">
+                <h3>Landing Page & Funnel Optimization</h3>
+                <p>High-converting page structure and persuasive messaging built to lift conversion rates.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">04</span>
+              <div class="srv-info">
+                <h3>Brand Positioning & Identity</h3>
+                <p>Sharp market positioning that differentiates your offer and commands premium pricing.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">05</span>
+              <div class="srv-info">
+                <h3>Analytics, Tracking & Attribution</h3>
+                <p>Clean pixel, CAPI, and GA4 setup so every dollar of ad spend is accurately measured.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+
+          <div class="srv-item">
+            <div class="srv-left">
+              <span class="srv-num">06</span>
+              <div class="srv-info">
+                <h3>Retention & Lifecycle Automation</h3>
+                <p>Email and remarketing sequences that turn one-time buyers into repeat revenue.</p>
+              </div>
+            </div>
+            <a href="#contact" class="srv-btn">Inquire Now</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Marketing Skills 2x3 + My Toolkit 8 Icons (0:16 - 0:17) -->
+      <section id="skills" class="sec-wrap">
+        <h2 class="sec-heading">MARKETING SKILLS<span>.</span></h2>
 
         <div class="skills-grid">
-          <div class="skill-box">
+          <div class="skill-item">
             <h4>Paid Acquisition</h4>
-            <p>Campaign architecture, pixel tracking, lookalike scaling, and budget allocation.</p>
+            <p>Meta Ads, Google Search, YouTube & Retargeting</p>
+            <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
           </div>
-          <div class="skill-box">
-            <h4>Direct-Response Copy</h4>
-            <p>Ad hooks, VSL scripts, and landing page headlines built around buyer psychology.</p>
+
+          <div class="skill-item">
+            <h4>Direct-Response Copywriting</h4>
+            <p>Ad Hooks, Landing Pages, VSLs & Email Flows</p>
+            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
           </div>
-          <div class="skill-box">
-            <h4>Analytics & Attribution</h4>
-            <p>GA4 tracking, cohort retention analysis, and funnel bottleneck diagnostics.</p>
+
+          <div class="skill-item">
+            <h4>Conversion Rate Optimization</h4>
+            <p>A/B Testing, Funnel Audits & Heatmap Analysis</p>
+            <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
           </div>
-          <div class="skill-box">
+
+          <div class="skill-item">
             <h4>Creative Direction</h4>
-            <p>Visual storytelling, ad creative storyboarding, and high-contrast brand design.</p>
+            <p>Ad Storyboarding, Visual Hierarchy & Brand Systems</p>
+            <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <h4>Data & Attribution</h4>
+            <p>GA4, Meta CAPI, Cohort & ROAS Modeling</p>
+            <div class="skill-track"><div class="skill-fill" style="width:87%"></div></div>
+          </div>
+
+          <div class="skill-item">
+            <h4>Growth Strategy</h4>
+            <p>Go-To-Market Launches & Offer Architecture</p>
+            <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
           </div>
         </div>
 
-        <h3 class="toolkit-heading">MY TOOLKIT<span>.</span></h3>
-        <div class="toolkit-pills">
-          <span class="tool-pill">Meta Ads Manager</span>
-          <span class="tool-pill">Google Ads</span>
-          <span class="tool-pill">Google Analytics 4</span>
-          <span class="tool-pill">Figma</span>
-          <span class="tool-pill">Premiere Pro</span>
-          <span class="tool-pill">Shopify</span>
-          <span class="tool-pill">Hotjar</span>
-          <span class="tool-pill">Notion</span>
+        <h2 class="sec-heading" style="font-size:1.8rem; margin-bottom:28px;">MY TOOLKIT<span>.</span></h2>
+        <div class="toolkit-row">
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#1877f2;">M</div><span class="tool-name">Meta Ads</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#4285f4;">G</div><span class="tool-name">Google Ads</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#f9ab00;">GA4</div><span class="tool-name">Analytics</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#a259ff;">Fg</div><span class="tool-name">Figma</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#9999ff;">Pr</div><span class="tool-name">Premiere</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#95bf47;">Sh</div><span class="tool-name">Shopify</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#ff3c00;">Hj</div><span class="tool-name">Hotjar</span></div>
+          <div class="tool-tile"><div class="tool-icon-box" style="color:#ffffff;">N</div><span class="tool-name">Notion</span></div>
         </div>
       </section>
 
-      <section id="contact">
-        <h2 class="section-title">CONTACT<span>.</span></h2>
-        <p class="section-sub">Ready to build a brand presence that makes people stop scrolling? Let's talk.</p>
+      <!-- Contact Card (0:18) -->
+      <section id="contact" class="sec-wrap">
+        <h2 class="sec-heading">CONTACT<span>.</span></h2>
 
-        <div class="contact-box">
+        <div class="contact-card">
           <form id="contact-form">
-            <div class="form-group">
-              <label>Your Name</label>
-              <input type="text" placeholder="John Doe" required />
+            <div class="c-field">
+              <label>Name</label>
+              <input type="text" placeholder="Your full name" required />
             </div>
-            <div class="form-group">
-              <label>Email Address</label>
-              <input type="email" placeholder="john@company.com" required />
+            <div class="c-field">
+              <label>Email</label>
+              <input type="email" placeholder="you@brand.com" required />
             </div>
-            <div class="form-group">
-              <label>Project Details</label>
-              <textarea rows="4" placeholder="Tell me about your brand, goals, and timeline..." required></textarea>
+            <div class="c-field">
+              <label>Message</label>
+              <textarea rows="3" placeholder="Tell me about your campaign goals..." required></textarea>
             </div>
-            <button type="submit" class="btn-primary btn-full">Send Message</button>
+            <button type="submit" class="c-submit">Send Message</button>
           </form>
+
+          <div class="c-socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="LinkedIn">IN</a>
+            <a href="#" aria-label="X">X</a>
+            <a href="#" aria-label="Email">@</a>
+          </div>
         </div>
       </section>
     </main>
 
-    <footer>
-      &copy; 2026 Santhosh M. All rights reserved.
-    </footer>
+    <footer>&copy; 2026 SANTHOSH M. All Rights Reserved.</footer>
   `;
 
-  // 3. Contact Form Handler
+  // Form submit handler
   document.getElementById('contact-form').addEventListener('submit', (e) => {
     e.preventDefault();
-    alert('Message sent! Santhosh will reach out shortly.');
+    alert('Message received! Santhosh will connect with you shortly.');
   });
 
-  // 4. Preloader Percentage Counter (0% -> 100%)
-  let count = 0;
-  const counterEl = document.getElementById('loader-num');
+  // Preloader 0% -> 100%
+  let pct = 0;
+  const pctEl = document.getElementById('pct-val');
   const preloader = document.getElementById('preloader');
-
-  const interval = setInterval(() => {
-    count += Math.floor(Math.random() * 12) + 4;
-    if (count >= 100) {
-      count = 100;
-      counterEl.textContent = count + '%';
-      clearInterval(interval);
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-      }, 350);
+  const timer = setInterval(() => {
+    pct += Math.floor(Math.random() * 14) + 6;
+    if (pct >= 100) {
+      pct = 100;
+      pctEl.textContent = pct;
+      clearInterval(timer);
+      setTimeout(() => preloader.classList.add('done'), 320);
     } else {
-      counterEl.textContent = count + '%';
+      pctEl.textContent = pct;
     }
-  }, 45);
+  }, 40);
 
-  // 5. Floating Red Ember Particles Canvas
-  const canvas = document.getElementById('particle-canvas');
+  // Floating Red Embers Canvas
+  const canvas = document.getElementById('ember-canvas');
   const ctx = canvas.getContext('2d');
-  let particles = [];
+  const embers = [];
 
-  function resizeCanvas() {
+  function resize() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
   }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
+  window.addEventListener('resize', resize);
+  resize();
 
-  class Ember {
-    constructor() {
-      this.reset();
-    }
-    reset() {
-      this.x = Math.random() * canvas.width;
-      this.y = canvas.height + Math.random() * 100;
-      this.size = Math.random() * 2.4 + 0.6;
-      this.speedY = Math.random() * 0.9 + 0.3;
-      this.speedX = (Math.random() - 0.5) * 0.4;
-      this.alpha = Math.random() * 0.75 + 0.2;
-    }
-    update() {
-      this.y -= this.speedY;
-      this.x += this.speedX;
-      if (this.y < -10) this.reset();
-    }
-    draw() {
+  for (let i = 0; i < 95; i++) {
+    embers.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2 + 0.5,
+      vy: Math.random() * 0.75 + 0.25,
+      vx: (Math.random() - 0.5) * 0.35,
+      a: Math.random() * 0.8 + 0.2
+    });
+  }
+
+  function renderEmbers() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const e of embers) {
+      e.y -= e.vy;
+      e.x += e.vx;
+      if (e.y < -5) {
+        e.y = canvas.height + 5;
+        e.x = Math.random() * canvas.width;
+      }
       ctx.beginPath();
-      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 42, 42, ${this.alpha})`;
-      ctx.shadowBlur = 10;
+      ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 45, 45, ${e.a})`;
+      ctx.shadowBlur = 8;
       ctx.shadowColor = '#e50914';
       ctx.fill();
     }
+    requestAnimationFrame(renderEmbers);
   }
+  renderEmbers();
 
-  for (let i = 0; i < 85; i++) {
-    particles.push(new Ember());
-  }
-
-  function animateParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-    requestAnimationFrame(animateParticles);
-  }
-  animateParticles();
-
-  // 6. Scroll Reveal for Campaign Cards
-  const cards = document.querySelectorAll('.campaign-card');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, idx) => {
+  // Deck Fan-Out Reveal on Scroll for the 8 Campaign Cards
+  const cards = document.querySelectorAll('.camp-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, idx * 120);
+        cards.forEach((card, index) => {
+          setTimeout(() => card.classList.add('revealed'), index * 85);
+        });
+        io.disconnect();
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.2 });
 
-  cards.forEach(card => observer.observe(card));
+  if (cards.length) io.observe(cards[0]);
 });
