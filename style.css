@@ -2,10 +2,8 @@
   --bg: #050202;
   --red-bright: #e50914;
   --red-deep: #5e0408;
-  --red-glow: rgba(229, 9, 20, 0.55);
-  --card-bg: rgba(14, 7, 7, 0.85);
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-red: rgba(229, 9, 20, 0.35);
+  --border-red: rgba(229, 9, 20, 0.38);
   --text-main: #ffffff;
   --text-dim: #8f8888;
 }
@@ -25,6 +23,19 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Custom Subtle Cursor Glow */
+.cursor-aura {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229, 9, 20, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  transition: opacity 0.3s;
+}
+
 /* Floating Ember Canvas */
 #ember-canvas {
   position: fixed;
@@ -33,7 +44,7 @@ body {
   pointer-events: none;
 }
 
-/* Preloader (0:00 - 0:01) */
+/* 1. PRELOADER WITH GLITCH EXIT (0:00 - 0:01.3) */
 #preloader {
   position: fixed;
   inset: 0;
@@ -42,12 +53,13 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.6s ease, visibility 0.6s ease;
+  transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
 }
 
-#preloader.done {
+#preloader.slide-up {
+  transform: translateY(-100%);
   opacity: 0;
-  visibility: hidden;
+  pointer-events: none;
 }
 
 .loader-pct {
@@ -66,15 +78,29 @@ body {
 }
 
 .loader-center-text {
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   letter-spacing: 0.38em;
   text-transform: uppercase;
-  color: #b8b0b0;
+  color: #c9c1c1;
+  position: relative;
 }
 
 .loader-center-text span {
   color: var(--red-bright);
   font-weight: 700;
+}
+
+.loader-center-text.glitching {
+  animation: textGlitch 0.35s steps(2, end) infinite;
+  text-shadow: 3px 0 #ff1e1e, -3px 0 #00e5ff;
+}
+
+@keyframes textGlitch {
+  0% { transform: translate(0, 0) skewX(0deg); }
+  25% { transform: translate(-6px, 1px) skewX(-12deg); }
+  50% { transform: translate(6px, -1px) skewX(12deg); }
+  75% { transform: translate(-3px, 0) skewX(-5deg); }
+  100% { transform: translate(0, 0) skewX(0deg); }
 }
 
 /* Top Navbar */
@@ -125,9 +151,14 @@ body {
   padding: 7px 14px;
   border-radius: 3px;
   text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* Main Wrapper */
+.nav-cta:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(229, 9, 20, 0.7);
+}
+
 main {
   position: relative;
   z-index: 2;
@@ -136,31 +167,44 @@ main {
   padding: 0 24px;
 }
 
-/* HERO CARD BANNER (0:01 - 0:04) */
+/* 2. HERO BANNER WITH 3D MOUSE PARALLAX (0:01.6 - 0:04.3) */
+.hero-stage {
+  perspective: 1200px;
+}
+
 .hero-banner {
   position: relative;
   width: 100%;
-  height: 490px;
+  height: 495px;
   border-radius: 6px;
   overflow: hidden;
   background: radial-gradient(circle at 68% 45%, #d60a16 0%, #78040a 42%, #170203 85%, #0a0101 100%);
-  border: 1px solid rgba(255, 60, 60, 0.25);
+  border: 1px solid rgba(255, 60, 60, 0.28);
   box-shadow: 0 25px 70px rgba(180, 0, 10, 0.35);
   display: flex;
   align-items: center;
   padding: 0 6%;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
 }
 
-/* Giant Dark Geometric X behind portrait */
+.hero-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle 280px at var(--mx, 65%) var(--my, 45%), rgba(255, 90, 90, 0.28), transparent 75%);
+  z-index: 1;
+}
+
 .hero-x-shape {
   position: absolute;
   right: 14%;
   top: 50%;
-  transform: translateY(-50%);
   width: 440px;
   height: 440px;
   pointer-events: none;
   z-index: 1;
+  transition: transform 0.12s ease-out;
 }
 
 .hero-x-shape::before,
@@ -172,7 +216,7 @@ main {
   width: 560px;
   height: 92px;
   background: linear-gradient(90deg, rgba(15, 2, 2, 0.85), rgba(45, 3, 5, 0.92), rgba(15, 2, 2, 0.85));
-  box-shadow: inset 0 0 25px rgba(255, 30, 30, 0.25), 0 0 35px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 0 25px rgba(255, 30, 30, 0.28), 0 0 35px rgba(0, 0, 0, 0.65);
 }
 
 .hero-x-shape::before {
@@ -187,13 +231,14 @@ main {
   position: relative;
   z-index: 3;
   max-width: 460px;
+  transition: transform 0.14s ease-out;
 }
 
 .hero-kicker {
   font-size: 0.68rem;
   letter-spacing: 3px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.8);
   margin-bottom: 6px;
 }
 
@@ -211,7 +256,7 @@ main {
 .hero-desc {
   font-size: 0.82rem;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.84);
   margin-bottom: 24px;
   max-width: 380px;
 }
@@ -220,7 +265,7 @@ main {
   display: inline-block;
   background: #0b0404;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
   padding: 10px 22px;
   font-size: 0.7rem;
   font-weight: 600;
@@ -234,6 +279,7 @@ main {
 .hero-btn:hover {
   background: #fff;
   color: #000;
+  box-shadow: 0 0 22px rgba(255, 255, 255, 0.5);
 }
 
 .hero-subject {
@@ -244,6 +290,8 @@ main {
   z-index: 2;
   object-fit: contain;
   filter: contrast(1.08) drop-shadow(0 15px 30px rgba(0, 0, 0, 0.85));
+  transition: transform 0.12s ease-out;
+  pointer-events: none;
 }
 
 .hero-corner-tag {
@@ -305,11 +353,13 @@ main {
   color: var(--red-bright);
 }
 
-/* CAMPAIGNS 4x2 DECK GRID (0:07 - 0:09) */
+/* 3. CAMPAIGNS 4x2 DECK-DEAL GRID + 3D TILT HOVER (0:07.3 - 0:09.6) */
 .campaigns-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+  perspective: 1100px;
+  position: relative;
 }
 
 .camp-card {
@@ -323,23 +373,41 @@ main {
   flex-direction: column;
   justify-content: space-between;
   padding: 14px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  /* Starts stacked in center via JS offset; transitions smoothly into grid slot */
   opacity: 0;
-  transform: scale(0.75) translateY(30px);
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease, box-shadow 0.3s;
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.45s ease, box-shadow 0.25s, border-color 0.25s;
 }
 
-.camp-card.revealed {
+.camp-card.dealt {
   opacity: 1;
-  transform: scale(1) translateY(0);
+}
+
+.camp-card.tilt-ready {
+  transition: transform 0.12s ease-out, box-shadow 0.25s, border-color 0.25s;
 }
 
 .camp-card:hover {
-  transform: translateY(-5px) scale(1.02);
-  box-shadow: 0 10px 28px rgba(229, 9, 20, 0.35);
-  border-color: var(--red-bright);
+  box-shadow: 0 14px 32px rgba(229, 9, 20, 0.42);
+  border-color: #ff3b3b;
+  z-index: 4;
 }
 
-/* Distinct Graphic Poster Styles matching video thumbnails */
+.camp-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle 140px at var(--cx, 50%) var(--cy, 50%), rgba(255, 255, 255, 0.16), transparent 80%);
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.camp-card:hover::after {
+  opacity: 1;
+}
+
 .camp-card.style-red {
   background: linear-gradient(135deg, #8f060d 0%, #1c0304 100%);
 }
@@ -357,12 +425,12 @@ main {
   font-size: 0.58rem;
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .camp-badge {
-  background: rgba(229, 9, 20, 0.25);
-  border: 1px solid rgba(229, 9, 20, 0.5);
+  background: rgba(229, 9, 20, 0.28);
+  border: 1px solid rgba(229, 9, 20, 0.55);
   padding: 2px 6px;
   border-radius: 2px;
   color: #fff;
@@ -382,10 +450,10 @@ main {
 
 .camp-footer {
   font-size: 0.66rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
 }
 
-/* ABOUT SECTION WITH TRIANGULAR WIRE HANGER (0:10 - 0:12) */
+/* 4. ABOUT SECTION WITH INTERACTIVE PENDULUM HANGER (0:10.3 - 0:12.6) */
 .about-section {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
@@ -417,7 +485,7 @@ main {
 .about-lines span {
   display: block;
   height: 1px;
-  background: linear-gradient(90deg, rgba(229, 9, 20, 0.65), transparent);
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.7), transparent);
   width: 85%;
 }
 
@@ -428,19 +496,28 @@ main {
   max-width: 470px;
 }
 
-/* Triangular Hanger Frame */
 .hanger-stage {
   display: flex;
   flex-direction: column;
   align-items: center;
+  perspective: 900px;
 }
 
 .hanger-pin {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   background: var(--red-bright);
-  box-shadow: 0 0 12px var(--red-bright);
+  box-shadow: 0 0 14px var(--red-bright);
+  z-index: 3;
+}
+
+.hanger-pivot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  will-change: transform;
 }
 
 .hanger-wires {
@@ -457,7 +534,7 @@ main {
   left: 50%;
   width: 1px;
   height: 112px;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.32);
   transform-origin: top center;
 }
 
@@ -476,14 +553,9 @@ main {
   border-radius: 8px;
   padding: 12px 12px 16px;
   text-align: center;
-  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(229, 9, 20, 0.2);
-  transform-origin: top center;
-  animation: cardPendulum 4s ease-in-out infinite alternate;
-}
-
-@keyframes cardPendulum {
-  from { transform: rotate(-2deg); }
-  to { transform: rotate(2deg); }
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(229, 9, 20, 0.25);
+  cursor: grab;
+  user-select: none;
 }
 
 .hanger-card img {
@@ -492,6 +564,7 @@ main {
   object-fit: cover;
   border-radius: 5px;
   margin-bottom: 10px;
+  pointer-events: none;
 }
 
 .hanger-card h4 {
@@ -507,24 +580,62 @@ main {
   color: var(--red-bright);
 }
 
-/* SERVICES 01-06 LIST (0:13 - 0:15) */
+/* 5. SERVICES 01-06 WITH CURSOR-TRACKING HIGHLIGHT & FLOATING PREVIEW (0:13.6 - 0:15.3) */
 .services-container {
   max-width: 860px;
   margin: 0 auto;
+  position: relative;
+}
+
+.srv-floating-preview {
+  position: fixed;
+  width: 210px;
+  padding: 12px 14px;
+  background: linear-gradient(135deg, rgba(130, 6, 12, 0.95), rgba(18, 5, 5, 0.96));
+  border: 1px solid rgba(255, 70, 70, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(229, 9, 20, 0.35);
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.85) rotate(-3deg);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.srv-floating-preview.active {
+  opacity: 1;
+  transform: translate(18px, -50%) scale(1) rotate(0deg);
+}
+
+.srv-floating-preview .fp-tag {
+  font-size: 0.56rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #ff8a8a;
+  margin-bottom: 4px;
+}
+
+.srv-floating-preview .fp-stat {
+  font-family: 'Anton', sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.8px;
+  color: #fff;
 }
 
 .srv-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 12px;
+  padding: 20px 14px;
   border-bottom: 1px solid var(--border-subtle);
   gap: 20px;
-  transition: background 0.25s;
+  transition: background 0.25s, padding-left 0.25s, border-color 0.25s;
 }
 
 .srv-item:hover {
-  background: rgba(229, 9, 20, 0.05);
+  background: linear-gradient(90deg, rgba(229, 9, 20, 0.12), transparent);
+  border-bottom-color: rgba(229, 9, 20, 0.55);
+  padding-left: 22px;
 }
 
 .srv-left {
@@ -544,6 +655,11 @@ main {
   font-size: 0.95rem;
   font-weight: 600;
   margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.srv-item:hover .srv-info h3 {
+  color: #ff4d4d;
 }
 
 .srv-info p {
@@ -567,11 +683,12 @@ main {
   transition: all 0.25s;
 }
 
-.srv-btn:hover {
+.srv-item:hover .srv-btn {
   background: var(--red-bright);
+  box-shadow: 0 0 16px rgba(229, 9, 20, 0.6);
 }
 
-/* MARKETING SKILLS 2x3 WITH RED BARS (0:16) */
+/* 6. MARKETING SKILLS 2x3 + TOOLKIT MAGNETIC TILES (0:16 - 0:17) */
 .skills-grid {
   max-width: 860px;
   margin: 0 auto 70px;
@@ -602,11 +719,12 @@ main {
 
 .skill-fill {
   height: 100%;
+  width: 0%;
   background: linear-gradient(90deg, #8a040b, var(--red-bright));
   box-shadow: 0 0 10px var(--red-bright);
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* MY TOOLKIT 8 SQUARE TILES (0:17) */
 .toolkit-row {
   max-width: 860px;
   margin: 0 auto;
@@ -620,6 +738,7 @@ main {
   flex-direction: column;
   align-items: center;
   gap: 8px;
+  cursor: pointer;
 }
 
 .tool-icon-box {
@@ -634,18 +753,23 @@ main {
   font-weight: 700;
   font-size: 0.85rem;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
-  transition: transform 0.25s, border-color 0.25s;
+  transition: transform 0.18s ease-out, border-color 0.25s, box-shadow 0.25s;
 }
 
 .tool-tile:hover .tool-icon-box {
-  transform: translateY(-4px);
   border-color: var(--red-bright);
+  box-shadow: 0 10px 24px rgba(229, 9, 20, 0.35);
 }
 
 .tool-name {
   font-size: 0.6rem;
   color: var(--text-dim);
   text-align: center;
+  transition: color 0.2s;
+}
+
+.tool-tile:hover .tool-name {
+  color: #fff;
 }
 
 /* CONTACT CARD (0:18) */
@@ -683,6 +807,7 @@ main {
   font-family: inherit;
   font-size: 0.8rem;
   outline: none;
+  transition: border-color 0.25s;
 }
 
 .c-field input:focus,
@@ -703,6 +828,12 @@ main {
   text-transform: uppercase;
   cursor: pointer;
   margin-top: 4px;
+  transition: box-shadow 0.25s, transform 0.2s;
+}
+
+.c-submit:hover {
+  box-shadow: 0 0 22px rgba(229, 9, 20, 0.65);
+  transform: translateY(-1px);
 }
 
 .c-socials {
@@ -729,6 +860,7 @@ main {
 .c-socials a:hover {
   border-color: var(--red-bright);
   color: #fff;
+  transform: translateY(-2px);
 }
 
 footer {
