@@ -1,13 +1,20 @@
 document.addEventListener('DOMContentLoaded', () => {
   document.body.innerHTML = `
-    <!-- Preloader (0:00 - 0:01) -->
+    <!-- Preloader with Glitch Exit (0:00 - 0:01.3) -->
     <div id="preloader">
       <div class="loader-pct"><span id="pct-val">0</span><sup>%</sup></div>
-      <div class="loader-center-text">EVERY CLICK DRIVES REAL <span>GROWTH</span></div>
+      <div class="loader-center-text" id="loader-tagline">EVERY CLICK DRIVES REAL <span>GROWTH</span></div>
     </div>
 
-    <!-- Ambient Red Ember Particles -->
+    <!-- Cursor Red Aura & Ambient Ember Particles -->
+    <div class="cursor-aura" id="cursor-aura"></div>
     <canvas id="ember-canvas"></canvas>
+
+    <!-- Floating Preview Box for Services Hover -->
+    <div class="srv-floating-preview" id="srv-preview">
+      <div class="fp-tag" id="fp-tag">AVG CLIENT RESULT</div>
+      <div class="fp-stat" id="fp-stat">4.8X ROAS</div>
+    </div>
 
     <!-- Header -->
     <header class="navbar">
@@ -23,53 +30,56 @@ document.addEventListener('DOMContentLoaded', () => {
     </header>
 
     <main>
-      <!-- Hero Banner with Glowing Red/Black X (0:01 - 0:04) -->
-      <section class="hero-banner">
-        <div class="hero-x-shape"></div>
+      <!-- Hero Banner with Multi-Layer Mouse Parallax (0:01.6 - 0:04.3) -->
+      <div class="hero-stage" id="hero-stage">
+        <section class="hero-banner" id="hero-banner">
+          <div class="hero-spotlight"></div>
+          <div class="hero-x-shape" id="hero-x"></div>
 
-        <div class="hero-left">
-          <div class="hero-kicker">Performance Marketer</div>
-          <h1 class="hero-title">SANTHOSH M</h1>
-          <p class="hero-desc">
-            Turning ad spend into predictable revenue through scroll-stopping creative direction and high-ROAS paid acquisition funnels.
-          </p>
-          <a href="#campaigns" class="hero-btn">View Campaigns</a>
-        </div>
+          <div class="hero-left" id="hero-left">
+            <div class="hero-kicker">Performance Marketer</div>
+            <h1 class="hero-title">SANTHOSH M</h1>
+            <p class="hero-desc">
+              Turning ad spend into predictable revenue through scroll-stopping creative direction and high-ROAS paid acquisition funnels.
+            </p>
+            <a href="#campaigns" class="hero-btn">View Campaigns</a>
+          </div>
 
-        <!-- Replace with your transparent PNG cutout portrait -->
-        <img
-          src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=650&q=85"
-          alt="Santhosh M"
-          class="hero-subject"
-        />
+          <img
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=650&q=85"
+            alt="Santhosh M"
+            class="hero-subject"
+            id="hero-subject"
+          />
 
-        <div class="hero-corner-tag">
-          <div>Digital Growth</div>
-          <div style="color:#fff;font-weight:700;">Strategist</div>
-        </div>
-      </section>
+          <div class="hero-corner-tag">
+            <div>Digital Growth</div>
+            <div style="color:#fff;font-weight:700;">Strategist</div>
+          </div>
+        </section>
+      </div>
 
       <!-- 3-Column Metrics (0:05) -->
       <div class="metrics-row">
         <div class="stat-block">
-          <h3>3<span>+</span></h3>
+          <h3><span class="count-num" data-target="3">0</span><span>+</span></h3>
           <p>Years Experience</p>
         </div>
         <div class="stat-block">
-          <h3>6</h3>
+          <h3><span class="count-num" data-target="6">0</span></h3>
           <p>Core Services</p>
         </div>
         <div class="stat-block">
-          <h3>14<span>+</span></h3>
+          <h3><span class="count-num" data-target="14">0</span><span>+</span></h3>
           <p>Brands Scaled</p>
         </div>
       </div>
 
-      <!-- Campaigns 4x2 Grid (0:07 - 0:09) -->
+      <!-- Campaigns 4x2 Deck-Deal Grid (0:07.3 - 0:09.6) -->
       <section id="campaigns" class="sec-wrap">
         <h2 class="sec-heading">CAMPAIGNS<span>.</span></h2>
 
-        <div class="campaigns-grid">
+        <div class="campaigns-grid" id="campaigns-grid">
           <div class="camp-card style-red">
             <div class="camp-top"><span>Meta Ads</span><span class="camp-badge">D2C</span></div>
             <div class="camp-metric">4.8X <span>ROAS</span></div>
@@ -120,7 +130,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </section>
 
-      <!-- About Section with Triangular Hanger (0:10 - 0:12) -->
+      <!-- About Section with Spring-Physics Hanging Card (0:10.3 - 0:12.6) -->
       <section id="about" class="about-section">
         <div class="about-left">
           <h2>ABOUT <span>SANTHOSH.</span></h2>
@@ -135,26 +145,28 @@ document.addEventListener('DOMContentLoaded', () => {
           </p>
         </div>
 
-        <div class="hanger-stage">
+        <div class="hanger-stage" id="hanger-stage">
           <div class="hanger-pin"></div>
-          <div class="hanger-wires"></div>
-          <div class="hanger-card">
-            <img
-              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=85"
-              alt="Santhosh M Card"
-            />
-            <h4>SANTHOSH M</h4>
-            <p>Growth & Ads Strategist</p>
+          <div class="hanger-pivot" id="hanger-pivot">
+            <div class="hanger-wires"></div>
+            <div class="hanger-card" id="hanger-card">
+              <img
+                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=85"
+                alt="Santhosh M Card"
+              />
+              <h4>SANTHOSH M</h4>
+              <p>Growth & Ads Strategist</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Services 01-06 List (0:13 - 0:15) -->
+      <!-- Services 01-06 with Cursor Hover Preview (0:13.6 - 0:15.3) -->
       <section id="services" class="sec-wrap">
         <h2 class="sec-heading">SERVICES<span>.</span></h2>
 
-        <div class="services-container">
-          <div class="srv-item">
+        <div class="services-container" id="services-list">
+          <div class="srv-item" data-tag="PAID SOCIAL" data-stat="4.8X AVG ROAS">
             <div class="srv-left">
               <span class="srv-num">01</span>
               <div class="srv-info">
@@ -165,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="#contact" class="srv-btn">Inquire Now</a>
           </div>
 
-          <div class="srv-item">
+          <div class="srv-item" data-tag="CREATIVE LAB" data-stat="3.2X THUMBSTOP">
             <div class="srv-left">
               <span class="srv-num">02</span>
               <div class="srv-info">
@@ -176,7 +188,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="#contact" class="srv-btn">Inquire Now</a>
           </div>
 
-          <div class="srv-item">
+          <div class="srv-item" data-tag="FUNNEL CRO" data-stat="+185% CONV. LIFT">
             <div class="srv-left">
               <span class="srv-num">03</span>
               <div class="srv-info">
@@ -187,7 +199,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="#contact" class="srv-btn">Inquire Now</a>
           </div>
 
-          <div class="srv-item">
+          <div class="srv-item" data-tag="IDENTITY" data-stat="14+ BRANDS SCALED">
             <div class="srv-left">
               <span class="srv-num">04</span>
               <div class="srv-info">
@@ -198,7 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="#contact" class="srv-btn">Inquire Now</a>
           </div>
 
-          <div class="srv-item">
+          <div class="srv-item" data-tag="ATTRIBUTION" data-stat="100% CAPI ACCURACY">
             <div class="srv-left">
               <span class="srv-num">05</span>
               <div class="srv-info">
@@ -209,7 +221,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <a href="#contact" class="srv-btn">Inquire Now</a>
           </div>
 
-          <div class="srv-item">
+          <div class="srv-item" data-tag="LIFECYCLE" data-stat="+38% REPEAT LTV">
             <div class="srv-left">
               <span class="srv-num">06</span>
               <div class="srv-info">
@@ -222,45 +234,45 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       </section>
 
-      <!-- Marketing Skills 2x3 + My Toolkit 8 Icons (0:16 - 0:17) -->
+      <!-- Marketing Skills 2x3 + Magnetic Toolkit Icons (0:16 - 0:17) -->
       <section id="skills" class="sec-wrap">
         <h2 class="sec-heading">MARKETING SKILLS<span>.</span></h2>
 
-        <div class="skills-grid">
+        <div class="skills-grid" id="skills-grid">
           <div class="skill-item">
             <h4>Paid Acquisition</h4>
             <p>Meta Ads, Google Search, YouTube & Retargeting</p>
-            <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="95%"></div></div>
           </div>
 
           <div class="skill-item">
             <h4>Direct-Response Copywriting</h4>
             <p>Ad Hooks, Landing Pages, VSLs & Email Flows</p>
-            <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
           </div>
 
           <div class="skill-item">
             <h4>Conversion Rate Optimization</h4>
             <p>A/B Testing, Funnel Audits & Heatmap Analysis</p>
-            <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
           </div>
 
           <div class="skill-item">
             <h4>Creative Direction</h4>
             <p>Ad Storyboarding, Visual Hierarchy & Brand Systems</p>
-            <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
           </div>
 
           <div class="skill-item">
             <h4>Data & Attribution</h4>
             <p>GA4, Meta CAPI, Cohort & ROAS Modeling</p>
-            <div class="skill-track"><div class="skill-fill" style="width:87%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="87%"></div></div>
           </div>
 
           <div class="skill-item">
             <h4>Growth Strategy</h4>
             <p>Go-To-Market Launches & Offer Architecture</p>
-            <div class="skill-track"><div class="skill-fill" style="width:94%"></div></div>
+            <div class="skill-track"><div class="skill-fill" data-width="94%"></div></div>
           </div>
         </div>
 
@@ -311,29 +323,240 @@ document.addEventListener('DOMContentLoaded', () => {
     <footer>&copy; 2026 SANTHOSH M. All Rights Reserved.</footer>
   `;
 
-  // Form submit handler
-  document.getElementById('contact-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    alert('Message received! Santhosh will connect with you shortly.');
-  });
-
-  // Preloader 0% -> 100%
+  // =========================================================
+  // 1. PRELOADER COUNTER + GLITCH EXIT (0:00 - 0:01.3)
+  // =========================================================
   let pct = 0;
   const pctEl = document.getElementById('pct-val');
+  const taglineEl = document.getElementById('loader-tagline');
   const preloader = document.getElementById('preloader');
+
   const timer = setInterval(() => {
-    pct += Math.floor(Math.random() * 14) + 6;
+    pct += Math.floor(Math.random() * 14) + 7;
     if (pct >= 100) {
       pct = 100;
       pctEl.textContent = pct;
       clearInterval(timer);
-      setTimeout(() => preloader.classList.add('done'), 320);
+      taglineEl.classList.add('glitching');
+      setTimeout(() => {
+        preloader.classList.add('slide-up');
+        animateMetricNumbers();
+      }, 380);
     } else {
       pctEl.textContent = pct;
     }
-  }, 40);
+  }, 38);
 
-  // Floating Red Embers Canvas
+  // =========================================================
+  // 2. GLOBAL MOUSE AURA & HERO 3D MULTI-LAYER PARALLAX (0:02 - 0:04)
+  // =========================================================
+  const aura = document.getElementById('cursor-aura');
+  const heroBanner = document.getElementById('hero-banner');
+  const heroX = document.getElementById('hero-x');
+  const heroSubject = document.getElementById('hero-subject');
+  const heroLeft = document.getElementById('hero-left');
+
+  window.addEventListener('mousemove', (e) => {
+    aura.style.left = `${e.clientX}px`;
+    aura.style.top = `${e.clientY}px`;
+  });
+
+  heroBanner.addEventListener('mousemove', (e) => {
+    const rect = heroBanner.getBoundingClientRect();
+    const relX = (e.clientX - rect.left) / rect.width;   // 0 -> 1
+    const relY = (e.clientY - rect.top) / rect.height;   // 0 -> 1
+    const normX = (relX - 0.5) * 2;                      // -1 -> 1
+    const normY = (relY - 0.5) * 2;                      // -1 -> 1
+
+    heroBanner.style.setProperty('--mx', `${relX * 100}%`);
+    heroBanner.style.setProperty('--my', `${relY * 100}%`);
+
+    // Subtle card 3D tilt + layered depth parallax
+    heroBanner.style.transform = `rotateY(${normX * 3.5}deg) rotateX(${-normY * 3.5}deg)`;
+    heroX.style.transform = `translate(${normX * -22}px, calc(-50% + ${normY * -18}px)) rotate(${normX * 4}deg)`;
+    heroSubject.style.transform = `translate3d(${normX * 16}px, ${normY * 8}px, 0)`;
+    heroLeft.style.transform = `translate3d(${normX * 10}px, ${normY * 6}px, 0)`;
+  });
+
+  heroBanner.addEventListener('mouseleave', () => {
+    heroBanner.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    heroX.style.transform = 'translate(0px, -50%) rotate(0deg)';
+    heroSubject.style.transform = 'translate3d(0, 0, 0)';
+    heroLeft.style.transform = 'translate3d(0, 0, 0)';
+  });
+
+  // =========================================================
+  // 3. METRICS COUNT-UP ANIMATION (0:05)
+  // =========================================================
+  function animateMetricNumbers() {
+    document.querySelectorAll('.count-num').forEach((el) => {
+      const target = +el.dataset.target;
+      let curr = 0;
+      const step = setInterval(() => {
+        curr += 1;
+        el.textContent = curr;
+        if (curr >= target) clearInterval(step);
+      }, 65);
+    });
+  }
+
+  // =========================================================
+  // 4. CAMPAIGNS 3D DECK-SHUFFLE DEAL + CARD 3D TILT (0:07.3 - 0:09.6)
+  // =========================================================
+  const grid = document.getElementById('campaigns-grid');
+  const cards = Array.from(document.querySelectorAll('.camp-card'));
+
+  // Position all cards at the center deck origin initially
+  function setDeckStackedState() {
+    const gridRect = grid.getBoundingClientRect();
+    const centerX = gridRect.width / 2;
+    const centerY = gridRect.height / 2;
+
+    cards.forEach((card, i) => {
+      const cRect = card.getBoundingClientRect();
+      const cardCenterX = (cRect.left - gridRect.left) + cRect.width / 2;
+      const cardCenterY = (cRect.top - gridRect.top) + cRect.height / 2;
+      const dx = centerX - cardCenterX;
+      const dy = centerY - cardCenterY;
+      const rot = (i % 2 === 0 ? -1 : 1) * (6 + i * 1.5);
+      card.style.transform = `translate(${dx}px, ${dy}px) scale(0.32) rotate(${rot}deg)`;
+    });
+  }
+
+  setDeckStackedState();
+
+  const deckObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      cards.forEach((card, idx) => {
+        setTimeout(() => {
+          card.classList.add('dealt');
+          card.style.transform = 'translate(0px, 0px) scale(1) rotate(0deg)';
+          setTimeout(() => card.classList.add('tilt-ready'), 750);
+        }, idx * 80);
+      });
+      deckObserver.disconnect();
+    }
+  }, { threshold: 0.22 });
+
+  deckObserver.observe(grid);
+
+  // 3D Tilt & Glossy Sheen on Individual Campaign Card Hover
+  cards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      if (!card.classList.contains('tilt-ready')) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      const y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--cx', `${x * 100}%`);
+      card.style.setProperty('--cy', `${y * 100}%`);
+      const rotY = (x - 0.5) * 22;
+      const rotX = (0.5 - y) * 22;
+      card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.04)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      if (!card.classList.contains('tilt-ready')) return;
+      card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+  });
+
+  // =========================================================
+  // 5. ABOUT SECTION SPRING-PHYSICS PENDULUM HANGER (0:10.3 - 0:12.6)
+  // =========================================================
+  const pivot = document.getElementById('hanger-pivot');
+  const hangerCard = document.getElementById('hanger-card');
+  let angleZ = 0;
+  let velZ = 0;
+  let angleY = 0;
+  let velY = 0;
+
+  // Give it an initial swing when scrolled into view
+  const aboutObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      velZ = 1.4;
+      velY = 2.2;
+    }
+  }, { threshold: 0.35 });
+  aboutObserver.observe(document.getElementById('about'));
+
+  // Mouse interaction: nudges & twists the hanging ID card realistically
+  hangerCard.addEventListener('mousemove', (e) => {
+    const r = hangerCard.getBoundingClientRect();
+    const normX = ((e.clientX - r.left) / r.width - 0.5) * 2;
+    velZ += normX * 0.22;
+    velY += normX * 0.45;
+  });
+
+  function updatePendulum() {
+    // Ambient micro-breeze + Hooke's law spring damping
+    const ambient = Math.sin(Date.now() * 0.0022) * 0.035;
+    velZ += (-0.035 * angleZ) + ambient;
+    velZ *= 0.94;
+    angleZ += velZ;
+
+    velY += (-0.04 * angleY);
+    velY *= 0.92;
+    angleY += velY;
+
+    pivot.style.transform = `rotateZ(${angleZ}deg) rotateY(${angleY}deg)`;
+    requestAnimationFrame(updatePendulum);
+  }
+  updatePendulum();
+
+  // =========================================================
+  // 6. SERVICES CURSOR-TRACKING FLOATING PREVIEW (0:13.6 - 0:15.3)
+  // =========================================================
+  const srvPreview = document.getElementById('srv-preview');
+  const fpTag = document.getElementById('fp-tag');
+  const fpStat = document.getElementById('fp-stat');
+  const srvItems = document.querySelectorAll('.srv-item');
+
+  srvItems.forEach((item) => {
+    item.addEventListener('mouseenter', () => {
+      fpTag.textContent = item.dataset.tag;
+      fpStat.textContent = item.dataset.stat;
+      srvPreview.classList.add('active');
+    });
+
+    item.addEventListener('mousemove', (e) => {
+      srvPreview.style.left = `${e.clientX}px`;
+      srvPreview.style.top = `${e.clientY}px`;
+    });
+
+    item.addEventListener('mouseleave', () => {
+      srvPreview.classList.remove('active');
+    });
+  });
+
+  // =========================================================
+  // 7. SKILLS PROGRESS FILL & MAGNETIC TOOLKIT ICONS (0:16 - 0:17)
+  // =========================================================
+  const skillsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.skill-fill').forEach((bar) => {
+        bar.style.width = bar.dataset.width;
+      });
+      skillsObserver.disconnect();
+    }
+  }, { threshold: 0.25 });
+  skillsObserver.observe(document.getElementById('skills-grid'));
+
+  document.querySelectorAll('.tool-tile').forEach((tile) => {
+    const box = tile.querySelector('.tool-icon-box');
+    tile.addEventListener('mousemove', (e) => {
+      const r = tile.getBoundingClientRect();
+      const dx = (e.clientX - (r.left + r.width / 2)) * 0.35;
+      const dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      box.style.transform = `translate(${dx}px, ${dy - 4}px) scale(1.08)`;
+    });
+    tile.addEventListener('mouseleave', () => {
+      box.style.transform = 'translate(0px, 0px) scale(1)';
+    });
+  });
+
+  // =========================================================
+  // 8. FLOATING RED EMBER PARTICLES CANVAS
+  // =========================================================
   const canvas = document.getElementById('ember-canvas');
   const ctx = canvas.getContext('2d');
   const embers = [];
@@ -376,18 +599,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   renderEmbers();
 
-  // Deck Fan-Out Reveal on Scroll for the 8 Campaign Cards
-  const cards = document.querySelectorAll('.camp-card');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        cards.forEach((card, index) => {
-          setTimeout(() => card.classList.add('revealed'), index * 85);
-        });
-        io.disconnect();
-      }
-    });
-  }, { threshold: 0.2 });
-
-  if (cards.length) io.observe(cards[0]);
+  // Contact form submit
+  document.getElementById('contact-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Message received! Santhosh will connect with you shortly.');
+  });
 });
